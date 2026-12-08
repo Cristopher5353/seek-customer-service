@@ -6,7 +6,6 @@ import com.seek.customer_service.domain.model.CustomerMetric;
 import com.seek.customer_service.domain.model.CustomerWithLifeExpectancy;
 import com.seek.customer_service.domain.port.in.CustomerUseCase;
 import com.seek.customer_service.domain.port.out.CustomerRepositoryPort;
-import com.seek.customer_service.domain.port.out.EventBusRepositoryPort;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -23,9 +22,6 @@ import static org.mockito.Mockito.*;
 class CustomerServiceTest {
     @Mock
     private CustomerRepositoryPort customerRepository;
-
-    @Mock
-    private EventBusRepositoryPort eventBusRepositoryPort;
 
     @InjectMocks
     private CustomerServiceImpl customerService;
@@ -45,7 +41,6 @@ class CustomerServiceTest {
                 LocalDate.parse("2003-11-21"));
 
         when(customerRepository.save(any(Customer.class))).thenReturn(Mono.just(savedCustomer));
-        when(eventBusRepositoryPort.customerCreatedEvent(anyString())).thenReturn(Mono.empty());
 
         Mono<Customer> result = customerService.saveCustomer(requestDto);
 
