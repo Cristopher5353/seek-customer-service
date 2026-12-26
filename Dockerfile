@@ -15,6 +15,7 @@ RUN groupadd --system app && useradd --system --gid app --no-create-home app
 COPY --from=builder /builder/extracted/dependencies/ ./
 COPY --from=builder /builder/extracted/spring-boot-loader/ ./
 COPY --from=builder /builder/extracted/snapshot-dependencies/ ./
+RUN true
 COPY --from=builder /builder/extracted/application/ ./
 
 USER app
